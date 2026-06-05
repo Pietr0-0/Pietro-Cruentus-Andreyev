@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILLER PETER | Apostle Peter Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00d4ff;
+            --cyan-dim: #00a8cc;
+            --cyan-glow: rgba(0, 212, 255, 0.4);
+            --blue-dark: #0a1628;
+            --blue-mid: #0d1f3c;
+            --blue-light: #1a3a5c;
+            --glass: rgba(10, 22, 40, 0.85);
+            --glass-border: rgba(0, 212, 255, 0.15);
+            --text-primary: #e0f7ff;
+            --text-secondary: #8ab4c7;
+            --danger: #ff2a6d;
+            --danger-glow: rgba(255, 42, 109, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--blue-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 100, 200, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #050d1a 0%, #0a1628 40%, #0d1f3c 100%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--cyan);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+        }
+
+        /* Scanline Effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(5, 13, 26, 0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--cyan);
+            text-shadow: 0 0 20px var(--cyan-glow);
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), transparent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .nav-links a::before {
+            content: '> ';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 40px 40px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .classification {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--danger);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .classification::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--danger-glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero-title .glitch {
+            display: block;
+            color: var(--cyan);
+            text-shadow: 
+                0 0 10px var(--cyan-glow),
+                0 0 40px rgba(0, 212, 255, 0.2);
+            position: relative;
+        }
+
+        .hero-title .glitch::before,
+        .hero-title .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-title .glitch::before {
+            color: #ff00ff;
+            animation: glitch1 3s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+        }
+
+        .hero-title .glitch::after {
+            color: #00ffff;
+            animation: glitch2 3s infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch1 {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-3px, 1px); }
+            94% { transform: translate(3px, -1px); }
+            96% { transform: translate(-2px, 0); }
+        }
+
+        @keyframes glitch2 {
+            0%, 90%, 100% { transform: translate(0); }
+            91% { transform: translate(3px, -1px); }
+            93% { transform: translate(-3px, 1px); }
+            95% { transform: translate(2px, 0); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--cyan);
+            padding-left: 15px;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 15px 25px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), transparent);
+        }
+
+        .stat-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--cyan);
+            margin-top: 5px;
+        }
+
+        /* Hero Image / Hologram */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hologram-frame {
+            position: relative;
+            width: 450px;
+            height: 550px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hologram-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            animation: scan 3s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .hologram-corners {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--cyan);
+        }
+
+        .corner-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .corner-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+        .corner-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .hologram-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .hologram-content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.05));
+            pointer-events: none;
+        }
+
+        .profile-silhouette {
+            width: 200px;
+            height: 280px;
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 100, 200, 0.1) 100%);
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .profile-silhouette::before {
+            content: 'P';
+            font-family: 'Orbitron', sans-serif;
+            font-size: 8rem;
+            color: rgba(0, 212, 255, 0.15);
+            font-weight: 900;
+        }
+
+        .hologram-data {
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: var(--text-secondary);
+        }
+
+        .data-value {
+            color: var(--cyan);
+        }
+
+        .age-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 42, 109, 0.1);
+            border: 1px solid rgba(255, 42, 109, 0.2);
+            border-radius: 4px;
+        }
+
+        .age-indicator .arrow {
+            color: var(--danger);
+            font-size: 1.2rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .access-permission {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .match-badge {
+            position: absolute;
+            top: 50px;
+            right: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--cyan);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-tag::before,
+        .section-tag::after {
+            content: '//';
+            margin: 0 10px;
+            color: var(--text-secondary);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .section-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            margin: 0 auto;
+        }
+
+        /* Identity Section */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .id-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: default;
+        }
+
+        .id-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--cyan), transparent);
+        }
+
+        .id-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .id-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--cyan);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .id-card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .id-card-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3rem;
+            color: var(--cyan);
+            margin-bottom: 10px;
+        }
+
+        .id-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Abilities Section */
+        .abilities-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ability-category {
+            margin-bottom: 50px;
+        }
+
+        .ability-cat-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--cyan);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ability-cat-title::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 3px;
+            background: var(--cyan);
+        }
+
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .ability-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .ability-item:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .ability-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ability-name::before {
+            content: '◆';
+            color: var(--cyan);
+            font-size: 0.7rem;
+        }
+
+        .ability-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .ability-bar {
+            margin-top: 12px;
+            height: 4px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .ability-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-dim));
+            border-radius: 2px;
+            animation: fillBar 2s ease-out forwards;
+            width: 0;
+        }
+
+        @keyframes fillBar {
+            to { width: var(--fill); }
+        }
+
+        /* Timeline / Plot Section */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--cyan), var(--blue-light), var(--cyan));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--blue-dark);
+            border: 3px solid var(--cyan);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .timeline-content {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 25px;
+            max-width: 380px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid var(--glass-border);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--glass-border);
+        }
+
+        .timeline-phase {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--danger), var(--cyan));
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .dashboard-item {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 6px;
+            background: rgba(0, 212, 255, 0.02);
+            transition: all 0.3s;
+        }
+
+        .dashboard-item:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .dashboard-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--cyan);
+            text-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        .dashboard-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Trivia Section */
+        .trivia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trivia-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(0, 100, 200, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trivia-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .trivia-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: rgba(0, 212, 255, 0.15);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-weight: 900;
+        }
+
+        .trivia-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--cyan);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trivia-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, transparent, rgba(5, 13, 26, 0.8));
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--cyan);
+            text-shadow: 0 0 30px var(--cyan-glow);
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+        }
+
+        .footer-line {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            margin: 20px auto;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .stats-row {
+                justify-content: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                border-left: none;
+                border-right: 10px solid var(--glass-border);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hologram-frame {
+                width: 100%;
+                max-width: 350px;
+                height: 450px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--blue-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--blue-light);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cyan);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-container"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+    <div class="scanlines"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">KILLER PETER</div>
+        <ul class="nav-links">
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#identity">Identity</a></li>
+            <li><a href="#abilities">Abilities</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#stats">Stats</a></li>
+            <li><a href="#trivia">Trivia</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="profile">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="classification">CLASSIFIED // APOSTLE-LEVEL THREAT</div>
+                <h1 class="hero-title">
+                    <span class="glitch" data-text="APOSTLE">APOSTLE</span>
+                    <span style="color: var(--text-primary); display: block; font-size: 0.7em;">PETER</span>
+                </h1>
+                <div class="hero-subtitle">CODE: PETER // REAL NAME: [REDACTED]</div>
+                <p class="hero-desc">
+                    The legendary assassin of the Glory Club's 12 Apostles. After a lifetime of bloodshed, 
+                    he sought peace running a quiet bookstore — until the organization he served placed a bounty on his head. 
+                    Now resurrected in his prime, he walks the path of vengeance once more.
+                </p>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-label">Threat Level</div>
+                        <div class="stat-value">S-RANK</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Apostle Rank</div>
+                        <div class="stat-value">#01</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Status</div>
+                        <div class="stat-value">ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hologram-frame">
+                    <div class="access-permission">ACCESS PERMISSION: GRANTED</div>
+                    <div class="match-badge">MATCH: 99.8%</div>
+                    <div class="hologram-corners">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="corner corner-br"></div>
+                    </div>
+                    <div class="hologram-content">
+                        <div class="profile-silhouette"></div>
+                        <div class="hologram-data">
+                            <div class="data-row">
+                                <span class="data-label">CODE NAME</span>
+                                <span class="data-value">PETER</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">ALIAS</span>
+                                <span class="data-value">SUN-GU KIM</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">FACTION</span>
+                                <span class="data-value">GLORY CLUB</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">CLEARANCE</span>
+                                <span class="data-value">APOSTLE</span>
+                            </div>
+                            <div class="age-indicator">
+                                <span style="font-family: 'Share Tech Mono'; color: var(--text-secondary);">AGE</span>
+                                <span style="font-family: 'Orbitron'; color: var(--cyan); font-size: 1.2rem;">19</span>
+                                <span class="arrow">≫≫≫≫≫</span>
+                                <span style="font-family: 'Orbitron'; color: var(--danger); font-size: 1.2rem;">69</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identity Section -->
+    <section id="identity">
+        <div class="section-header reveal">
+            <div class="section-tag">Identity Matrix</div>
+            <h2 class="section-title">IDENTITY PROTOCOLS</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="identity-grid">
+            <div class="id-card reveal">
+                <div class="id-card-header">
+                    <div class="id-icon">01</div>
+                    <div class="id-card-title">Code Name</div>
+                </div>
+                <div class="id-card-value">PETER / PIETRO</div>
+                <div class="id-card-desc">His operational designation within the Glory Club. Derived from the biblical Apostle Peter, symbolizing his foundational role among the 12 elite assassins.</div>
+            </div>
+            <div class="id-card reveal">
+                <div class="id-card-header">
+                    <div class="id-icon">02</div>
+                    <div class="id-card-title">Real Name</div>
+                </div>
+                <div class="id-card-value">[CLASSIFIED]</div>
+                <div class="id-card-desc">His true identity remains unknown. All records have been purged from Glory Club databases. Even his closest allies know him only as Peter.</div>
+            </div>
+            <div class="id-card reveal">
+                <div class="id-card-header">
+                    <div class="id-icon">03</div>
+                    <div class="id-card-title">Cover Identity</div>
+                </div>
+                <div class="id-card-value">SUN-GU KIM</div>
+                <div class="id-card-desc">The civilian alias used during his retirement. He operated a small used bookstore under this name, living a quiet life before the bounty forced him back into the shadows.</div>
+            </div>
+            <div class="id-card reveal">
+                <div class="id-card-header">
+                    <div class="id-icon">04</div>
+                    <div class="id-card-title">Title</div>
+                </div>
+                <div class="id-card-value">APOSTLE PETER</div>
+                <div class="id-card-desc">One of the legendary "12 Apostles" of the Glory Club — the highest-ranking and most feared killers in the entire organization. Widely considered the strongest among them.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abilities Section -->
+    <section id="abilities" style="background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.02), transparent);">
+        <div class="section-header reveal">
+            <div class="section-tag">Combat Analysis</div>
+            <h2 class="section-title">ABILITIES MATRIX</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="abilities-container">
+            <div class="ability-category reveal">
+                <div class="ability-cat-title">Physical Prowess</div>
+                <div class="abilities-grid">
+                    <div class="ability-item">
+                        <div class="ability-name">Superhuman Physical Characteristics</div>
+                        <div class="ability-desc">Strength and durability far beyond normal human limits. Capable of shattering bones and concrete with minimal effort.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 98%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Martial Arts Mastery</div>
+                        <div class="ability-desc">Mastered various lethal martial arts disciplines. Considered the strongest combatant among all 12 Apostles.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 100%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Acrobatics & Agility</div>
+                        <div class="ability-desc">Performs complex aerial maneuvers during combat. Moves with fluid precision that defies physics.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 95%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ability-category reveal">
+                <div class="ability-cat-title">Combat Techniques</div>
+                <div class="abilities-grid">
+                    <div class="ability-item">
+                        <div class="ability-name">Weapon Mastery</div>
+                        <div class="ability-desc">Can turn virtually any object into a deadly weapon. Proficient with knives, firearms, and improvised tools.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 97%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Pressure Point Strikes</div>
+                        <div class="ability-desc">Targets vital points to paralyze or incapacitate opponents instantly. Knowledge of human anatomy is absolute.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 93%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Afterimage Creation</div>
+                        <div class="ability-desc">Moves at speeds that leave visual afterimages, confusing enemies and creating openings for lethal strikes.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ability-category reveal">
+                <div class="ability-cat-title">Sensory & Mental</div>
+                <div class="abilities-grid">
+                    <div class="ability-item">
+                        <div class="ability-name">Enhanced Senses</div>
+                        <div class="ability-desc">Detects threats from great distances, including being watched through binoculars. Nothing escapes his perception.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 96%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Analytical Prediction</div>
+                        <div class="ability-desc">Reads and anticipates opponents' movements with expert precision. Fights several steps ahead of his enemies.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 99%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Photographic Memory</div>
+                        <div class="ability-desc">Recalls detailed information, faces, and combat patterns with perfect accuracy. Never forgets an enemy.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 94%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ability-category reveal">
+                <div class="ability-cat-title">Special Abilities</div>
+                <div class="abilities-grid">
+                    <div class="ability-item">
+                        <div class="ability-name">Fear Inducement</div>
+                        <div class="ability-desc">His mere presence instills terror in others. Even seasoned killers tremble when Apostle Peter enters the room.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 100%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Stealth Mastery</div>
+                        <div class="ability-desc">Moves completely undetected, even sneaking up on trained assassins. A ghost in the shadows.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 95%"></div></div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">Accelerated Development</div>
+                        <div class="ability-desc">Rapidly grows in strength and skill through intense training and combat experience. Adapts faster than any opponent.</div>
+                        <div class="ability-bar"><div class="ability-bar-fill" style="--fill: 92%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="section-header reveal">
+            <div class="section-tag">Chronological Data</div>
+            <h2 class="section-title">OPERATIONAL TIMELINE</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 01</div>
+                    <div class="timeline-title">The Apostle's Rise</div>
+                    <div class="timeline-text">Recruited into the Glory Club and climbed the ranks to become one of the legendary 12 Apostles. Mentored several other Apostles, passing on his combat knowledge and establishing himself as the organization's strongest operative.</div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 02</div>
+                    <div class="timeline-title">The Retirement</div>
+                    <div class="timeline-text">After years of bloodshed, Peter left the Glory Club to pursue a peaceful life. He adopted the identity of Sun-gu Kim and opened a quiet used bookstore, seeking redemption through solitude and literature.</div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 03</div>
+                    <div class="timeline-title">The Diagnosis</div>
+                    <div class="timeline-text">During his retirement, Peter developed terminal cancer. He stopped attending medical appointments, accepting that he had only three months left to live. The end of an assassin, or so he believed.</div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 04</div>
+                    <div class="timeline-title">The Betrayal</div>
+                    <div class="timeline-text">A killer from the Glory Club, disguised as a customer, entered his bookstore. Peter saw through the disguise immediately. When reinforcements arrived led by Octoman, they revealed a bounty had been placed on his head.</div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 05</div>
+                    <div class="timeline-title">The Resurrection</div>
+                    <div class="timeline-text">Left on the brink of death, Peter used a flash grenade to escape. He fell unconscious in a park — and miraculously woke to find his body had reverted to its teenage years, restored to peak physical condition.</div>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">PHASE 06</div>
+                    <div class="timeline-title">The Vengeance</div>
+                    <div class="timeline-text">Now reborn in his prime, Apostle Peter sets out to dismantle the Glory Club. With his full power restored and nothing left to lose, he walks the path of vengeance to settle the score with those who betrayed him.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Dashboard -->
+    <section id="stats" style="background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.03), transparent);">
+        <div class="section-header reveal">
+            <div class="section-tag">Power Analysis</div>
+            <h2 class="section-title">COMBAT METRICS</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="stats-dashboard reveal">
+            <div class="dashboard-grid">
+                <div class="dashboard-item">
+                    <div class="dashboard-value">S+</div>
+                    <div class="dashboard-label">Threat Class</div>
+                </div>
+                <div class="dashboard-item">
+                    <div class="dashboard-value">12</div>
+                    <div class="dashboard-label">Apostles Mentored</div>
+                </div>
+                <div class="dashboard-item">
+                    <div class="dashboard-value">99%</div>
+                    <div class="dashboard-label">Mission Success</div>
+                </div>
+                <div class="dashboard-item">
+                    <div class="dashboard-value">SB</div>
+                    <div class="dashboard-label">Attack Potency</div>
+                </div>
+                <div class="dashboard-item">
+                    <div class="dashboard-value">#1</div>
+                    <div class="dashboard-label">Apostle Ranking</div>
+                </div>
+                <div class="dashboard-item">
+                    <div class="dashboard-value">50+</div>
+                    <div class="dashboard-label">Years Active</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trivia Section -->
+    <section id="trivia">
+        <div class="section-header reveal">
+            <div class="section-tag">Classified Intel</div>
+            <h2 class="section-title">ARCHIVED DATA</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="trivia-grid">
+            <div class="trivia-card reveal">
+                <div class="trivia-number">01</div>
+                <div class="trivia-title">The Resurrection</div>
+                <div class="trivia-text">His transformation back to his youthful self is the pivotal moment of the series, symbolizing rebirth and a second chance to rectify past mistakes. The mechanism remains unknown.</div>
+            </div>
+            <div class="trivia-card reveal">
+                <div class="trivia-number">02</div>
+                <div class="trivia-title">Teaching Legacy</div>
+                <div class="trivia-text">He has mentored several of the current Apostles, making him a father figure or legend to many in the organization. His techniques are studied by aspiring killers worldwide.</div>
+            </div>
+            <div class="trivia-card reveal">
+                <div class="trivia-number">03</div>
+                <div class="trivia-title">Bookstore Facade</div>
+                <div class="trivia-text">His choice to run a bookstore during retirement reflects his deep desire for a peaceful, quiet life — a stark contrast to the violent world he inhabited for decades.</div>
+            </div>
+            <div class="trivia-card reveal">
+                <div class="trivia-number">04</div>
+                <div class="trivia-title">Global Fear</div>
+                <div class="trivia-text">Incredibly powerful organizations all over the world are afraid of Peter. His name alone is enough to deter operations and cancel contracts across the criminal underworld.</div>
+            </div>
+            <div class="trivia-card reveal">
+                <div class="trivia-number">05</div>
+                <div class="trivia-title">Shared Universe</div>
+                <div class="trivia-text">Killer Peter exists in the same universe as Killer Lawyer (The Killer Attorney), expanding the interconnected world of assassins and legal warfare.</div>
+            </div>
+            <div class="trivia-card reveal">
+                <div class="trivia-number">06</div>
+                <div class="trivia-title">Creator Credits</div>
+                <div class="trivia-text">Written by Kim Junghyun and illustrated by Lim Lina. The series launched on February 6, 2023, published on KakaoPage and Webtoon platforms.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">KILLER PETER</div>
+        <div class="footer-line"></div>
+        <div class="footer-text">
+            GLORY CLUB DATABASE // UNAUTHORIZED ACCESS IS PUNISHABLE BY DEATH<br>
+            <span style="color: var(--cyan);">SYSTEM STATUS: ONLINE</span> // ENCRYPTION: ACTIVE
+        </div>
+    </footer>
+
+    <script>
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Scroll Reveal Animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Glitch Effect Randomizer
+        setInterval(() => {
+            const glitch = document.querySelector('.glitch');
+            if (glitch && Math.random() > 0.95) {
+                glitch.style.textShadow = `
+                    ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px 0 rgba(255,0,255,0.5),
+                    ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px 0 rgba(0,255,255,0.5)
+                `;
+                setTimeout(() => {
+                    glitch.style.textShadow = '0 0 10px var(--cyan-glow), 0 0 40px rgba(0, 212, 255, 0.2)';
+                }, 100);
+            }
+        }, 2000);
+
+        // Parallax Effect on Mouse Move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+            const hologram = document.querySelector('.hologram-frame');
+            if (hologram) {
+                hologram.style.transform = `perspective(1000px) rotateY(${x * 0.5}deg) rotateX(${-y * 0.5}deg)`;
+            }
+        });
+
+        // Typing Effect for Hero Subtitle
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing on load
+        window.addEventListener('load', () => {
+            const subtitle = document.querySelector('.hero-subtitle');
+            if (subtitle) {
+                const originalText = subtitle.textContent;
+                typeWriter(subtitle, originalText, 40);
+            }
+        });
+    </script>
+</body>
+</html>
